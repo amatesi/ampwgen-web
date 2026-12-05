@@ -17,10 +17,5 @@ python -m http.server 8080
 
 Then open `http://localhost:8080`.
 
-## Cloudflare Pages Deployment
-1. Connect the `ampwgen-web` GitHub repository in **Cloudflare Pages**.
-2. Leave **Build command** empty and set **Build output directory** to `/`.
-3. Add custom domain `ampwgen.pwrusr.com` under **Custom domains**.
-
 ## License
 Copyright 2026 Andrea Matesi. Licensed under the Apache License, Version 2.0.
