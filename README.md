@@ -6,7 +6,6 @@ The official home website for **ampwGEN** — a 100% local, XKCD 936-inspired pa
 - **Immediate Passphrase Generation:** Opens directly into the generator for users who cannot or prefer not to install a browser extension.
 - **100% Local & Private:** Uses `crypto.getRandomValues()` with rejection sampling directly in your browser. Zero external network requests, zero analytics, zero tracking.
 - **7,776-Word List:** Exact 1:1 wordlist and generator logic shared with the `ampwgen` extension (`1`–`6` words, random or chosen separator, 4-digit number, 3 trailing symbols, and inline MFA guidance for 1–2 words).
-- **Official Links:** Direct access to the Chrome Web Store extension, GitHub, and Ko-Fi.
 
 ## Local Preview
 No build step or dependencies required. Serve the repository root with any static HTTP server:
