@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ampwGEN | Local Passphrase Generator</title>
+  <meta name="description" content="Generate memorable, hand-typeable passphrases 100% locally in your browser using a 7,776-word list and cryptographic randomness.">
+  <link rel="icon" type="image/svg+xml" href="icons/ampwgen-icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/ampwgen-icon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/ampwgen-icon-16.png">
+  <link rel="apple-touch-icon" sizes="128x128" href="icons/ampwgen-icon-128.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="top" aria-label="ampwGEN home">
+        <img id="logo" src="icons/ampwgen-logo.svg" alt="ampwGEN" class="brand-logo" width="220" height="58" title="Generate memorable passphrases">
+      </a>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#get-ampwgen">Get ampwGEN</a>
+        <a href="#privacy">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="generator-stage" aria-labelledby="generator-heading">
+      <div class="stage-intro">
+        <h1 id="generator-heading">Memorable passphrases, generated locally</h1>
+        <p class="stage-subtitle">Runs 100% in your browser with cryptographic randomness and zero network requests.</p>
+      </div>
+
+      <form id="pw-form" class="generator-panel" novalidate>
+        <div class="output-block">
+          <label for="text_area" class="sr-only">Generated passphrase</label>
+          <textarea id="text_area" rows="2" readonly title="Click to select" spellcheck="false" autocomplete="off" aria-label="Generated passphrase"></textarea>
+          <div id="copy_toast" class="copy-toast" aria-live="polite"></div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="button button-primary" id="populate_button" title="Click to generate passphrase">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>New passphrase</span>
+          </button>
+          <button type="button" class="button button-secondary" id="copy_button" title="Copy passphrase to clipboard">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="11" height="11" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>Copy</span>
+          </button>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control">
+            <div class="control-header">
+              <label for="outupdate_txt">Words</label>
+              <output id="rangeValue" for="outupdate_txt">3</output>
+            </div>
+            <input type="range" id="outupdate_txt" name="plength" min="1" max="6" value="3" step="1" title="Drag to select number of words">
+            <div class="range-scale" aria-hidden="true">
+              <span>1</span>
+              <span>2</span>
+              <span>3</span>
+              <span>4</span>
+              <span>5</span>
+              <span>6</span>
+            </div>
+            <div id="mfa_warning" class="mfa-note" role="status">
+              Short passphrase (1 to 2 words): fine for low-risk or MFA/passkey-protected accounts, not ideal standalone for high-value logins.
+            </div>
+          </div>
+
+          <div class="control">
+            <div class="control-header">
+              <label for="sep_select">Separator</label>
+            </div>
+            <select id="sep_select" name="separator" title="Customize separator character">
+              <option value="random" selected>Random (- = @ # $ _ : ,)</option>
+              <option value="-">Dash (-)</option>
+              <option value="=">Equals (=)</option>
+              <option value="@">At (@)</option>
+              <option value="#">Hash (#)</option>
+              <option value="$">Dollar ($)</option>
+              <option value="_">Underscore (_)</option>
+              <option value=":">Colon (:)</option>
+              <option value=",">Comma (,)</option>
+            </select>
+            <p class="control-hint">Appends a 4-digit number and 3 typeable symbols automatically.</p>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section id="get-ampwgen" class="content-section" aria-labelledby="links-heading">
+      <div class="section-header">
+        <h2 id="links-heading">Get ampwGEN &amp; support</h2>
+        <p class="section-lead">Install the browser extension, inspect the source code, or support ongoing development.</p>
+      </div>
+
+      <div class="links-grid">
+        <a class="link-card" href="https://chromewebstore.google.com/detail/ampwgen-passphrase-genera/copfelkbgfokmfmejcpngjcndaocpelg" target="_blank" rel="noopener noreferrer">
+          <span class="link-logo" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="40" height="40">
+              <circle cx="24" cy="24" r="22" fill="#fff"/>
+              <path fill="#EA4335" d="M24 2C15.7 2 8.5 6.6 4.8 13.4l9.1 15.8L24 14h20.4C40.9 6.8 33.1 2 24 2z"/>
+              <path fill="#34A853" d="M4.8 13.4C2.9 16.5 2 20.1 2 24c0 11.4 8.7 20.8 19.9 21.9l9.2-15.9L24 34c-5.5 0-10-4.5-10-10 0-1.9.5-3.6 1.4-5.1L4.8 13.4z"/>
+              <path fill="#FBBC05" d="M24 14c5.5 0 10 4.5 10 10 0 1.9-.5 3.7-1.4 5.2L21.9 45.9c.7.1 1.4.1 2.1.1 12.2 0 22-9.8 22-22 0-3.6-.9-7-2.4-10H24z"/>
+              <circle cx="24" cy="24" r="8" fill="#4285F4" stroke="#fff" stroke-width="2.5"/>
+            </svg>
+          </span>
+          <span class="link-copy">
+            <span class="link-title">Chrome Web Store</span>
+            <span class="link-desc">Install the v1.0.0 Chromium browser extension</span>
+          </span>
+        </a>
+
+        <a class="link-card" href="https://github.com/amatesi" target="_blank" rel="noopener noreferrer">
+          <span class="link-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="38" height="38" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>
+            </svg>
+          </span>
+          <span class="link-copy">
+            <span class="link-title">GitHub</span>
+            <span class="link-desc">Inspect the open-source code and releases</span>
+          </span>
+        </a>
+
+        <a class="link-card" href="https://ko-fi.com/amatesi" target="_blank" rel="noopener noreferrer">
+          <span class="link-logo" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="40" height="40">
+              <path fill="#fff" d="M35.5 14H8.5C6.6 14 5 15.6 5 17.5v11.2C5 35 10 40 16.3 40h9.4c5.9 0 10.8-4.5 11.3-10.3h1.2c3.8 0 6.8-3 6.8-6.8v-2.1c0-3.8-3-6.8-6.8-6.8h-2.7zm2.7 11.6h-1.2v-7.5h1.2c1.5 0 2.7 1.2 2.7 2.7v2.1c0 1.5-1.2 2.7-2.7 2.7z"/>
+              <path fill="#FF5E5B" d="M21 33.4c-.4 0-.8-.2-1.1-.4l-5.2-4.8c-1.8-1.7-2.1-4.5-.5-6.4 1.5-1.8 4.2-2 6-.4l.8.7.8-.7c1.8-1.6 4.5-1.4 6 .4 1.6 1.9 1.3 4.7-.5 6.4L22.1 33c-.3.2-.7.4-1.1.4z"/>
+            </svg>
+          </span>
+          <span class="link-copy">
+            <span class="link-title">Ko-Fi</span>
+            <span class="link-desc">Buy Andrea a coffee to support ampwGEN</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section id="privacy" class="content-section" aria-labelledby="privacy-heading">
+      <div class="section-header">
+        <h2 id="privacy-heading">Built for privacy and everyday typing</h2>
+      </div>
+
+      <div class="principles-grid">
+        <div class="principle">
+          <h3>100% local randomness</h3>
+          <p>Every word, digit, and symbol is selected directly in your browser using <code>crypto.getRandomValues()</code> with rejection sampling. Nothing is sent, logged, or tracked.</p>
+        </div>
+
+        <div class="principle">
+          <h3>7,776-word EFF-style list</h3>
+          <p>Capitalized dictionary words are paired with your chosen or random separator, a 4-digit number, and 3 easy-to-type trailing symbols.</p>
+        </div>
+
+        <div class="principle">
+          <h3>Inspired by XKCD 936</h3>
+          <p>Strong passphrases should be easy for humans to remember and type on any keyboard. Learn why random word strings work at <a href="https://xkcd.com/936/" target="_blank" rel="noopener noreferrer">xkcd.com/936</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="https://pwrusr.com" target="_blank" rel="noopener noreferrer">pwrusr.com</a>
+        <a href="https://github.com/amatesi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://ko-fi.com/amatesi" target="_blank" rel="noopener noreferrer">Ko-Fi</a>
+      </div>
+      <p class="footer-meta">ampwGEN v1.0.0 · Apache-2.0 · &copy; 2026 Andrea Matesi</p>
+    </div>
+  </footer>
+
+  <script src="wordlist.js"></script>
+  <script src="ampwgen.js"></script>
+</body>
+</html>

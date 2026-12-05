@@ -1,0 +1,7 @@
+*.bak
+.DS_Store
+Thumbs.db
+AGENTS.md
+PROJECT_STATE.md
+readme.amatesi.txt
+local-assets
